@@ -15,17 +15,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Accept Android Licenses
-        run: |
-          yes | sdkmanager --licenses || true
-
       - name: Install Android NDK
-        run: |
-          sdkmanager "ndk;27.2.12479018"
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r27d
 
       - name: Build ARM64
         run: |
-          $ANDROID_HOME/ndk/27.2.12479018/ndk-build \
+          ndk-build \
             NDK_PROJECT_PATH=. \
             APP_BUILD_SCRIPT=Android.mk \
             NDK_APPLICATION_MK=Application.mk
@@ -33,5 +30,5 @@ jobs:
       - name: Upload Plugin
         uses: actions/upload-artifact@v4
         with:
-          name: GTA-SA-Ragdoll-ARM64
+          name: GTA-SA-Ragdoll
           path: libs/arm64-v8a/*.so
