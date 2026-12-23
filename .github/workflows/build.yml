@@ -12,16 +12,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download Source
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android Licenses
+        run: |
+          yes | sdkmanager --licenses || true
 
       - name: Install Android NDK
-        run: sdkmanager "ndk;27.2.12479018"
+        run: |
+          sdkmanager "ndk;27.2.12479018"
 
-      - name: Build ARM64 Plugin
+      - name: Build ARM64
         run: |
           $ANDROID_HOME/ndk/27.2.12479018/ndk-build \
             NDK_PROJECT_PATH=. \
